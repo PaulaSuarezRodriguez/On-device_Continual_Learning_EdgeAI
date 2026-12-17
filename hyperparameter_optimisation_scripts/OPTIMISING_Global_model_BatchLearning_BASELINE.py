@@ -16,7 +16,7 @@ from Config_Jetson import SEED
 from avalanche.training.determinism.rng_manager import RNGManager
 
 RNGManager.set_random_seeds(SEED)
-from ResNet20 import ResNet20
+from ResNet20_DynamicModel_Jetson import ResNet20_DynamicModel
 
 import argparse
 import copy
@@ -329,7 +329,7 @@ def train_one_config(hp, max_epochs, early_stop_patience, trial=None, device=DEV
     set_seed()
     RNGManager.set_random_seeds(SEED)
 
-    model = ResNet20(num_classes=NUM_CLASSES).to(device)
+    model = ResNet20_DynamicModel(num_classes=NUM_CLASSES).to(device)
     print("Model is on:", next(model.parameters()).device)
     trial_train_loader = make_train_loader(hp["batch_size"])
 
@@ -541,7 +541,7 @@ if __name__ == '__main__':
     print(f"{'#' * 120}\n")
 
     # ------------------------------------------------------------------ final model = best trial's weights
-    model = ResNet20(num_classes=NUM_CLASSES).to(DEVICE)
+    model = ResNet20_DynamicModel(num_classes=NUM_CLASSES).to(DEVICE)
     if BEST_TRIAL_CHECKPOINT.exists():
         model.load_state_dict(torch.load(BEST_TRIAL_CHECKPOINT, map_location=DEVICE))
     else:

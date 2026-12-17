@@ -16,7 +16,7 @@ from Config_Jetson import SEED
 from avalanche.training.determinism.rng_manager import RNGManager
 
 RNGManager.set_random_seeds(SEED)
-from ResNet20 import ResNet20
+from ResNet20_DynamicModel_Jetson import ResNet20_DynamicModel
 
 import os.path
 from typing import (
@@ -391,7 +391,7 @@ def validate(model, val_loader, criterion, device='cpu'):
 
 if __name__ == '__main__':
     # Initialize model
-    model = ResNet20(num_classes=45)
+    model = ResNet20_DynamicModel(num_classes=45)
 
     # Start training
     train(
