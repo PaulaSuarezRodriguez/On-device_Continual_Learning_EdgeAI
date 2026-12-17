@@ -1315,7 +1315,7 @@ from statistics import harmonic_mean, mean
 
 import numpy as np  # used by the pruner
 
-OUTPUT_DIR = Path("final_specialised_models")
+OUTPUT_DIR = Path("re-running_experiments_specialised_models")
 HPO_DIR = OUTPUT_DIR / "hpo_people_lwf_balance_ratios_v25thNov"
 STUDY_NAME = "people_lwf_balance_ratios_hpo_v25thNov"
 STUDY_STORAGE = f"sqlite:///{(HPO_DIR / 'people_lwf_balance_ratios_hpo_v25thNov.db').as_posix()}"

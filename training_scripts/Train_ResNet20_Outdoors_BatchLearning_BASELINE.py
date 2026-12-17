@@ -921,8 +921,8 @@ if __name__ == "__main__":
     print(
         f"MATCH_AUTHOR_DISTILL = {MATCH_AUTHOR_DISTILL}, MATCH_AUTHOR_LOSS = {MATCH_AUTHOR_LOSS}, VERBOSE = {VERBOSE}")
 
-    re-running_experiments_specialised_models_BASELINE_dir = Path("re-running_experiments_specialised_models_BASELINE")
-    re-running_experiments_specialised_models_BASELINE_dir.mkdir(parents=True, exist_ok=True)
+    rerunning_experiments_specialised_models_BASELINE_dir = Path("re-running_experiments_specialised_models_BASELINE")
+    rerunning_experiments_specialised_models_BASELINE_dir.mkdir(parents=True, exist_ok=True)
 
     batch_learning_baseline = BatchTraining(model=outdoors_specialised_model, device="cuda:0", lr=0.001, momentum=0.9, weight_decay=5e-2, #ORIGINAL weight_decay=5e-4,
                              temperature=2.0, alpha=1.0,

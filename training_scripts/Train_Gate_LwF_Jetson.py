@@ -1802,7 +1802,7 @@ if __name__ == "__main__":
     print(
         f"MATCH_AUTHOR_DISTILL = {MATCH_AUTHOR_DISTILL}, MATCH_AUTHOR_LOSS = {MATCH_AUTHOR_LOSS}, VERBOSE = {VERBOSE}")
 
-    MODEL_DIR = Path("re-running_experiments_specialised_models")#MODEL_DIR = Path("final_specialised_models")
+    MODEL_DIR = Path("re-running_experiments_specialised_models")#MODEL_DIR = Path("re-running_experiments_specialised_models")
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
     # OptimisePerExperience (the BEST RESULTS):

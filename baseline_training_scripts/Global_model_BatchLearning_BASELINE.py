@@ -394,8 +394,8 @@ if __name__ == '__main__':
         lr=000.1,
         weight_decay=1e-4,
     )
-    re-running_experiments_specialised_models_BASELINE_dir = Path("re-running_experiments_specialised_models_BASELINE")
-    re-running_experiments_specialised_models_BASELINE_dir.mkdir(parents=True, exist_ok=True)
+    rerunning_experiments_specialised_models_BASELINE_dir = Path("re-running_experiments_specialised_models_BASELINE")
+    rerunning_experiments_specialised_models_BASELINE_dir.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(),
                f"re-running_experiments_specialised_models_BASELINE/BASELINE_batch_learning_global_model.pt")
     new_to_original = new_to_original_creation()

@@ -1214,7 +1214,7 @@ import shutil
 import time
 from statistics import harmonic_mean, mean
 
-OUTPUT_DIR = Path("final_specialised_models")
+OUTPUT_DIR = Path("re-running_experiments_specialised_models")
 HPO_DIR = OUTPUT_DIR / "hpo_outdoors_lwf_balance_ratios"
 STUDY_NAME = "outdoors_lwf_balance_ratios_hpo"
 STUDY_STORAGE = f"sqlite:///{(HPO_DIR / 'outdoors_lwf_balance_ratios_hpo.db').as_posix()}"

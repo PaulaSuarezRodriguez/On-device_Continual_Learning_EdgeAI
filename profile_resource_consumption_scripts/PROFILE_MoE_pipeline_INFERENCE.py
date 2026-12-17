@@ -517,7 +517,7 @@ def profile_run(mi, run, ckpt, loader_names, args, windows, log):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+", choices=list(RUNS), default=list(RUNS))
-    ap.add_argument("--model-dir", default="final_specialised_models")
+    ap.add_argument("--model-dir", default="re-running_experiments_specialised_models")
     ap.add_argument("--batch-sizes", type=int, nargs="+", default=[1, 8, 32, 128, 256])
     ap.add_argument("--iters", type=int, default=100, help="min. timed forward passes per batch size")
     ap.add_argument("--min-seconds", type=float, default=2.0,

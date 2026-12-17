@@ -105,7 +105,7 @@ GATE_EXPERIENCES = {
             epochs=17, lr=0.04178652279553046, momentum=0.8444505087967513, weight_decay=0.00021935698764074437,
             label_smoothing=0.14030088003822905, lr_schedule='cosine'),
 }
-MODEL_DIR = Path("final_specialised_models")
+MODEL_DIR = Path("re-running_experiments_specialised_models")
 
 try:
     import psutil

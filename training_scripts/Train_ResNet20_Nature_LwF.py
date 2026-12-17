@@ -1239,7 +1239,7 @@ if __name__ == "__main__":
 
     print(f"MATCH_AUTHOR_DISTILL = {MATCH_AUTHOR_DISTILL}, MATCH_AUTHOR_LOSS = {MATCH_AUTHOR_LOSS}, VERBOSE = {VERBOSE}")
 
-    final_specialised_models_dir = Path("final_specialised_models")
+    final_specialised_models_dir = Path("re-running_experiments_specialised_models")
     final_specialised_models_dir.mkdir(parents=True, exist_ok=True)
 
     lwf_trainer = LwFTrainer(model=nature_specialised_model, device="cuda:0", lr=0.01, momentum=0.9, weight_decay=5e-4, lr_decay_factor=0.1,

@@ -1292,7 +1292,7 @@ import shutil
 import time
 from statistics import mean
 
-OUTPUT_DIR = Path("final_specialised_models")
+OUTPUT_DIR = Path("re-running_experiments_specialised_models")
 HPO_DIR = OUTPUT_DIR / "hpo_people_lwf"
 STUDY_NAME = "people_lwf_hpo"
 STUDY_STORAGE = f"sqlite:///{(HPO_DIR / 'people_lwf_hpo.db').as_posix()}"

@@ -1580,7 +1580,7 @@ def main(model_names: List,
     Complete pipeline MoE with gating network.
     """
 
-    MODEL_DIR = Path("re-running_experiments_specialised_models")#MODEL_DIR = Path("final_specialised_models")
+    MODEL_DIR = Path("re-running_experiments_specialised_models")#MODEL_DIR = Path("re-running_experiments_specialised_models")
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     OUTPUT_DIR = Path('re-running_experiments_specialised_models')#OUTPUT_DIR = Path('final_specialised_models')
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
