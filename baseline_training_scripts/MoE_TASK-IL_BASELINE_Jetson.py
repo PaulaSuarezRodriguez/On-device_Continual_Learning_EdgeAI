@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+# Put the repository root on the import path so this script can import the modules at the root
+# (Config_Jetson, Load_cifar100_Jetson, ...) and the scripts in the other folders, wherever it is run from.
+REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 import os
 
 from Config_Jetson import set_seed

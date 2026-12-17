@@ -12,7 +12,7 @@ Each available specialist gets its OWN output folder, containing:
     plots/                  Grouped plots and individual plots for varying metrics
 
 Run normally in PyCharm, or pass --base to select another log directory:
-    python analyze_jetson_logs_timed_tegrastats.py --base "C:/path/to/jetson-ai-tests"
+    python individual_analysis_timed_tegrastats.py --base "C:/path/to/jetson-ai-tests"
 
 Date format is MM-DD-YYYY, as in the uploaded Jetson log.
 """

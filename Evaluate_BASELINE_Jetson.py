@@ -14,7 +14,7 @@ from MoE_pipeline_Jetson import \
     objects_and_vehicles_specialised_models_val_stream_class_il
 from Load_cifar100_Jetson import  avl_test
 
-from Train_Gate_LwF_Jetson import lwf_gate_test_stream_class_il
+from training_scripts.Train_Gate_LwF_Jetson import lwf_gate_test_stream_class_il
 
 global_model_lwf_baseline_test_stream_class_il = lwf_gate_test_stream_class_il
 global_model_naive_baseline_test_stream_class_il = lwf_gate_test_stream_class_il

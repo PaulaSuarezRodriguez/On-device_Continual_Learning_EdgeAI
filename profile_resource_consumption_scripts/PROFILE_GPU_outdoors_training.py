@@ -1,6 +1,6 @@
 """
 Training resource consumption of the "outdoors" LwF specialist
-(Train_ResNet20_Outdoors_LwF.py) on an NVIDIA GPU.
+(training_scripts/Train_ResNet20_Outdoors_LwF.py) on an NVIDIA GPU.
 
 It runs YOUR LwFTrainer with the same settings and per-experience schedule as
 the __main__ block of that file (exp 0 -> 1 -> 2, weight_decay / lr changes),
@@ -20,17 +20,26 @@ Measured:
     forward / backward / optimizer step / GPU->CPU syncs.
     https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
 
-Place next to Train_ResNet20_Outdoors_LwF.py (same folder as Config.py,
-Load_cifar100.py, ResNet20_DynamicModel.py ...), then:
+Run from the repository root (the script imports training_scripts/Train_ResNet20_Outdoors_LwF.py,
+which uses Config_Jetson.py, Load_cifar100_Jetson.py, ResNet20_DynamicModel_Jetson.py ... at the root):
 
     pip install nvidia-ml-py psutil          # power/energy, CPU and RAM
-    python profile_outdoors_training.py                  # full 50-epoch run
-    python profile_outdoors_training.py --epochs 3       # quick check
-    python profile_outdoors_training.py --profile-exp 0  # profile exp 0 instead
+    python profile_resource_consumption_scripts/PROFILE_GPU_outdoors_training.py                  # full 50-epoch run
+    python profile_resource_consumption_scripts/PROFILE_GPU_outdoors_training.py --epochs 3       # quick check
+    python profile_resource_consumption_scripts/PROFILE_GPU_outdoors_training.py --profile-exp 0  # profile exp 0 instead
 
 Results: ./profiler_out_outdoors_training/  (training stdout goes to
 training_log.txt there; open trace .json in chrome://tracing or ui.perfetto.dev)
 """
+
+import sys
+from pathlib import Path
+# Put the repository root on the import path so this script can import the modules at the root
+# (Config_Jetson, Load_cifar100_Jetson, ...) and the scripts in the other folders, wherever it is run from.
+REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 import argparse
 import contextlib
 import csv
@@ -324,7 +333,7 @@ def main():
 
     log = open(os.path.join(args.out, "training_log.txt"), "w", encoding="utf-8", errors="replace")
     with contextlib.redirect_stdout(log):
-        import Train_ResNet20_Outdoors_LwF as tr
+        from training_scripts import Train_ResNet20_Outdoors_LwF as tr
         from avalanche.training.plugins import SupervisedPlugin
         from avalanche.training.plugins.evaluation import EvaluationPlugin
         from avalanche.logging import InteractiveLogger

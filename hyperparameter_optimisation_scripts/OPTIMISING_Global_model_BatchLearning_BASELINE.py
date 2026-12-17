@@ -1,10 +1,18 @@
-from Config import set_seed
+import sys
+from pathlib import Path
+# Put the repository root on the import path so this script can import the modules at the root
+# (Config_Jetson, Load_cifar100_Jetson, ...) and the scripts in the other folders, wherever it is run from.
+REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
+from Config_Jetson import set_seed
 
 set_seed()  # supposedly ensuring seed in split_validation_class_balanced since this method does not have a seed parameter when split_validation_class_balanced is used and instead pulls from the PyTorch Global Number Generator
-from Config import set_device
+from Config_Jetson import set_device
 
 DEVICE = set_device()
-from Config import SEED
+from Config_Jetson import SEED
 from avalanche.training.determinism.rng_manager import RNGManager
 
 RNGManager.set_random_seeds(SEED)
@@ -37,16 +45,16 @@ except ImportError as err:
     raise ImportError("The hyperparameter search needs Optuna. Install it with: pip install optuna") from err
 ############ Imports for Evaluating: ##############################################################################################################################################
 
-from Train_ResNet20_Outdoors_LwF import \
+from training_scripts.Train_ResNet20_Outdoors_LwF import \
     outdoors_specialised_models_test_stream_class_il, outdoors_specialised_models_train_stream_class_il, \
     outdoors_specialised_models_val_stream_class_il, outdoors_specialised_models_train_subset
-from Train_ResNet20_Nature_LwF import \
+from training_scripts.Train_ResNet20_Nature_LwF import \
     nature_specialised_models_test_stream_class_il, nature_specialised_models_train_stream_class_il, \
     nature_specialised_models_val_stream_class_il, nature_specialised_models_train_subset
-from Train_ResNet20_People_LwF import \
+from training_scripts.Train_ResNet20_People_LwF import \
     people_specialised_models_test_stream_class_il, people_specialised_models_train_stream_class_il, \
     people_specialised_models_val_stream_class_il, people_specialised_models_train_subset
-from Train_ResNet20_Objects_and_Vehicles_LwF import \
+from training_scripts.Train_ResNet20_Objects_and_Vehicles_LwF import \
     objects_and_vehicles_specialised_models_test_stream_class_il, \
     objects_and_vehicles_specialised_models_train_stream_class_il, \
     objects_and_vehicles_specialised_models_val_stream_class_il, objects_and_vehicles_specialised_models_train_subset

@@ -1,10 +1,18 @@
+import sys
+from pathlib import Path
+# Put the repository root on the import path so this script can import the modules at the root
+# (Config_Jetson, Load_cifar100_Jetson, ...) and the scripts in the other folders, wherever it is run from.
+REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 from avalanche.training.templates.base import TExperienceType, _experiences_parameter_as_iterable, \
     _group_experiences_by_stream
 
-from Config import set_seed
+from Config_Jetson import set_seed
 
 set_seed() # supposedly ensuring seed in split_validation_class_balanced since this method does not have a seed parameter when split_validation_class_balanced is used and instead pulls from the PyTorch Global Number Generator
-from Config import set_device
+from Config_Jetson import set_device
 import torch
 
 DEVICE = set_device()
@@ -13,14 +21,14 @@ if DEVICE is None:
     DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 DEVICE = torch.device(DEVICE)
 print(f"Training device: {DEVICE}" + (f" ({torch.cuda.get_device_name(DEVICE)})" if DEVICE.type == "cuda" else ""))
-from Config import SEED
+from Config_Jetson import SEED
 from avalanche.training.determinism.rng_manager import RNGManager
 RNGManager.set_random_seeds(SEED)
-from ResNet20 import ResNet20
-from ResNet20_DynamicModel import ResNet20_DynamicModel
-from Load_cifar100 import (outdoors_specialised_models_train_subset)
-from Load_cifar100 import (outdoors_specialised_models_val_subset)
-from Load_cifar100 import (outdoors_specialised_models_test_subset)
+#from ResNet20 import ResNet20
+from ResNet20_DynamicModel_Jetson import ResNet20_DynamicModel
+from Load_cifar100_Jetson import (outdoors_specialised_models_train_subset)
+from Load_cifar100_Jetson import (outdoors_specialised_models_val_subset)
+from Load_cifar100_Jetson import (outdoors_specialised_models_test_subset)
 from avalanche.benchmarks.scenarios.supervised import class_incremental_benchmark
 from avalanche.benchmarks.utils.data import make_avalanche_dataset
 from avalanche.benchmarks.utils.data_attribute import DataAttribute

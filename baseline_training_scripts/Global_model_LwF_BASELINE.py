@@ -1,17 +1,25 @@
+import sys
+from pathlib import Path
+# Put the repository root on the import path so this script can import the modules at the root
+# (Config_Jetson, Load_cifar100_Jetson, ...) and the scripts in the other folders, wherever it is run from.
+REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 from avalanche.training.templates.base import TExperienceType, _experiences_parameter_as_iterable, \
     _group_experiences_by_stream
 
-from Config import set_seed
+from Config_Jetson import set_seed
 
 set_seed()  # supposedly ensuring seed in split_validation_class_balanced since this method does not have a seed parameter when split_validation_class_balanced is used and instead pulls from the PyTorch Global Number Generator
-from Config import set_device
+from Config_Jetson import set_device
 
 DEVICE = set_device()
-from Config import SEED
+from Config_Jetson import SEED
 from avalanche.training.determinism.rng_manager import RNGManager
 
 RNGManager.set_random_seeds(SEED)
-from ResNet20_DynamicModel import ResNet20_DynamicModel
+from ResNet20_DynamicModel_Jetson import ResNet20_DynamicModel
 from avalanche.benchmarks.scenarios.supervised import class_incremental_benchmark
 from avalanche.benchmarks.utils.data import make_avalanche_dataset
 from avalanche.benchmarks.utils.data_attribute import DataAttribute
@@ -72,13 +80,13 @@ print(
 resnet20_global_model = ResNet20_DynamicModel(num_classes=0)
 
 
-from Train_ResNet20_Outdoors_LwF import avl_train
+from training_scripts.Train_ResNet20_Outdoors_LwF import avl_train
 avl_train_outdoors = avl_train
-from Train_ResNet20_Nature_LwF import avl_train
+from training_scripts.Train_ResNet20_Nature_LwF import avl_train
 avl_train_nature = avl_train
-from Train_ResNet20_People_LwF import avl_train
+from training_scripts.Train_ResNet20_People_LwF import avl_train
 avl_train_people = avl_train
-from Train_ResNet20_Objects_and_Vehicles_LwF import avl_train
+from training_scripts.Train_ResNet20_Objects_and_Vehicles_LwF import avl_train
 avl_train_objects_and_vehicles = avl_train
 
 print("len(avl_train_outdoors)",len(avl_train_outdoors))
@@ -153,13 +161,13 @@ if DEBUG:
 avl_train = make_avalanche_dataset(global_model_lwf_baseline_avalanche_dataset_train)
 
 
-from Train_ResNet20_Outdoors_LwF import avl_val
+from training_scripts.Train_ResNet20_Outdoors_LwF import avl_val
 avl_val_outdoors = avl_val
-from Train_ResNet20_Nature_LwF import avl_val
+from training_scripts.Train_ResNet20_Nature_LwF import avl_val
 avl_val_nature = avl_val
-from Train_ResNet20_People_LwF import avl_val
+from training_scripts.Train_ResNet20_People_LwF import avl_val
 avl_val_people = avl_val
-from Train_ResNet20_Objects_and_Vehicles_LwF import avl_val
+from training_scripts.Train_ResNet20_Objects_and_Vehicles_LwF import avl_val
 avl_val_objects_and_vehicles = avl_val
 
 print("len(avl_val_outdoors)",len(avl_val_outdoors))
@@ -233,13 +241,13 @@ if DEBUG:
 
 avl_val = make_avalanche_dataset(global_model_lwf_baseline_avalanche_dataset_val)
 
-from Train_ResNet20_Outdoors_LwF import avl_test
+from training_scripts.Train_ResNet20_Outdoors_LwF import avl_test
 avl_test_outdoors = avl_test
-from Train_ResNet20_Nature_LwF import avl_test
+from training_scripts.Train_ResNet20_Nature_LwF import avl_test
 avl_test_nature = avl_test
-from Train_ResNet20_People_LwF import avl_test
+from training_scripts.Train_ResNet20_People_LwF import avl_test
 avl_test_people = avl_test
-from Train_ResNet20_Objects_and_Vehicles_LwF import avl_test
+from training_scripts.Train_ResNet20_Objects_and_Vehicles_LwF import avl_test
 avl_test_objects_and_vehicles = avl_test
 
 from itertools import chain

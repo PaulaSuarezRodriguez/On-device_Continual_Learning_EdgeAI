@@ -1,6 +1,6 @@
 """
 Training resource consumption of the LwF gating network
-(LwFGate in Train_Gate_LwF.py) on a discrete NVIDIA GPU or a Jetson.
+(LwFGate in training_scripts/Train_Gate_LwF_Jetson.py) on a discrete NVIDIA GPU or a Jetson.
 
 One gate (ResNet20 with NUM_EXPERTS = 4 outputs) is trained class-incrementally
 on the combined stream of all four specialists' data: experiences 0 / 1 / 2 with
@@ -48,15 +48,15 @@ Measured:
                     every experience, every post-training test evaluation and the
                     whole run, to line up with your own tegrastats log
 
-Place next to Train_Gate_LwF.py (same folder as Config.py, Load_cifar100.py,
-ResNet20_DynamicModel.py, ResNet20_DynamicModel_OutputLayer.py, the
-Train_ResNet20_*_LwF.py files and ./final_specialised_models/ with the
-specialists' models and *_metadata.pkl files), then:
+Run from the repository root (the script imports training_scripts/Train_Gate_LwF_Jetson.py,
+which uses Config_Jetson.py, ResNet20_DynamicModel_Jetson.py and MoE_pipeline_Jetson.py at the
+root; the specialists' models and *_metadata.pkl files are read from MODEL_DIR,
+./re-running_experiments_specialised_models/), then:
 
     pip install psutil                       # + nvidia-ml-py on a discrete GPU
-    python PROFILE_GPU_gate_lwf_training.py
-    python PROFILE_GPU_gate_lwf_training.py --epochs 2 2 2      # quick check
-    python PROFILE_GPU_gate_lwf_training.py --profile-exp 2     # profile exp 2
+    python profile_resource_consumption_scripts/PROFILE_GPU_gate_lwf_training.py
+    python profile_resource_consumption_scripts/PROFILE_GPU_gate_lwf_training.py --epochs 2 2 2   # quick check
+    python profile_resource_consumption_scripts/PROFILE_GPU_gate_lwf_training.py --profile-exp 2  # profile exp 2
 
 On a Jetson, fix the power mode first (sudo nvpmodel -m <mode>; optionally
 sudo jetson_clocks) and keep it the same for every run; `nvpmodel -q` is
@@ -66,6 +66,15 @@ Results: ./profiler_out_gate_lwf_training/
     summary.json, per_epoch.csv, windows.csv, prof_*.txt, prof_4_training_trace.json,
     training_log.txt (stdout of the training code)
 """
+
+import sys
+from pathlib import Path
+# Put the repository root on the import path so this script can import the modules at the root
+# (Config_Jetson, Load_cifar100_Jetson, ...) and the scripts in the other folders, wherever it is run from.
+REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 import argparse
 import contextlib
 import csv
@@ -583,7 +592,7 @@ def main():
 
     log = open(os.path.join(args.out, "training_log.txt"), "w", encoding="utf-8", errors="replace")
     with contextlib.redirect_stdout(log):
-        import Train_Gate_LwF as tr                  # builds the combined datasets, streams and the gate
+        from training_scripts import Train_Gate_LwF_Jetson as tr  # builds the combined datasets, streams and the gate
         from avalanche.training.plugins import SupervisedPlugin
         from avalanche.training.plugins.evaluation import EvaluationPlugin
         from avalanche.evaluation.metrics import loss_metrics

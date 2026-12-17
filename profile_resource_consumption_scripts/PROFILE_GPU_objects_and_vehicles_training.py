@@ -1,6 +1,6 @@
 """
 Training resource consumption of the "objects_and_vehicles" LwF specialist
-(Train_ResNet20_Objects_and_Vehicles_LwF.py) on an NVIDIA GPU.
+(training_scripts/Train_ResNet20_Objects_and_Vehicles_LwF.py) on an NVIDIA GPU.
 
 It runs YOUR LwFTrainer with the hyperparameters of the best run (#279) of the
 objects_and_vehicles hyperparameter search, the same as the __main__ block of
@@ -14,8 +14,8 @@ difference_ce_dist off, VERBOSE off:
     exp 2: lr 0.001655, alpha 1.4315
 and measures it through an Avalanche plugin, so the training code itself is
 untouched. The freezing strategy is set inside the training file (its
-apply_freezing call), so this script must sit next to the UPDATED
-Train_ResNet20_Objects_and_Vehicles_LwF.py; it warns if it finds the old call. Early stopping is kept, so the number of epochs per experience is
+apply_freezing call), so this script must import the UPDATED
+training_scripts/Train_ResNet20_Objects_and_Vehicles_LwF.py; it warns if it finds the old call. Early stopping is kept, so the number of epochs per experience is
 whatever your criteria decide; it is recorded. It does NOT save or overwrite
 any model/metadata files.
 
@@ -32,17 +32,26 @@ Measured:
     forward / backward / optimizer step / GPU->CPU syncs.
     https://docs.pytorch.org/tutorials/recipes/recipes/profiler_recipe.html
 
-Place next to Train_ResNet20_Objects_and_Vehicles_LwF.py (same folder as
-Config.py, Load_cifar100.py, ResNet20_DynamicModel.py ...), then:
+Run from the repository root (the script imports training_scripts/Train_ResNet20_Objects_and_Vehicles_LwF.py,
+which uses Config_Jetson.py, Load_cifar100_Jetson.py, ResNet20_DynamicModel_Jetson.py ... at the root):
 
     pip install nvidia-ml-py psutil          # power/energy, CPU and RAM
-    python profile_objects_and_vehicles_training.py                  # your settings
-    python profile_objects_and_vehicles_training.py --epochs 2       # quick check
-    python profile_objects_and_vehicles_training.py --profile-exp 2  # profile exp 2 instead
+    python profile_resource_consumption_scripts/PROFILE_GPU_objects_and_vehicles_training.py                  # your settings
+    python profile_resource_consumption_scripts/PROFILE_GPU_objects_and_vehicles_training.py --epochs 2       # quick check
+    python profile_resource_consumption_scripts/PROFILE_GPU_objects_and_vehicles_training.py --profile-exp 2  # profile exp 2 instead
 
 Results: ./profiler_out_objects_and_vehicles_training/  (training stdout goes to
 training_log.txt there; open trace .json in chrome://tracing or ui.perfetto.dev)
 """
+
+import sys
+from pathlib import Path
+# Put the repository root on the import path so this script can import the modules at the root
+# (Config_Jetson, Load_cifar100_Jetson, ...) and the scripts in the other folders, wherever it is run from.
+REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 import argparse
 import contextlib
 import csv
@@ -360,7 +369,7 @@ def main():
 
     log = open(os.path.join(args.out, "training_log.txt"), "w", encoding="utf-8", errors="replace")
     with contextlib.redirect_stdout(log):
-        import Train_ResNet20_Objects_and_Vehicles_LwF as tr
+        from training_scripts import Train_ResNet20_Objects_and_Vehicles_LwF as tr
         from avalanche.training.plugins import SupervisedPlugin
         from avalanche.training.plugins.evaluation import EvaluationPlugin
         from avalanche.logging import InteractiveLogger
@@ -378,8 +387,8 @@ def main():
         # file's train_experience (apply_freezing call; difference_ce_dist() is not called).
         import inspect
         if "ft_shared_after_classifier=self.ft_shared_after" not in inspect.getsource(tr.LwFTrainer.train_experience):
-            say("WARNING: Train_ResNet20_Objects_and_Vehicles_LwF.py still has the OLD apply_freezing call "
-                "(independent old rows). Put the updated training file next to this script, or the "
+            say("WARNING: training_scripts/Train_ResNet20_Objects_and_Vehicles_LwF.py still has the OLD apply_freezing call "
+                "(independent old rows). Put the updated training file in training_scripts/, or the "
                 "measured training is not the best run's.")
 
         trainer = tr.LwFTrainer(model=tr.objects_and_vehicles_specialised_model, device="cuda:0", lr=0.01383650377854867,

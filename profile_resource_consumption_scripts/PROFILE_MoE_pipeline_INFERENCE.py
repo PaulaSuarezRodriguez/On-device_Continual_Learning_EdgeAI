@@ -1,8 +1,8 @@
 """
 Inference resource consumption of the MoE checkpoints produced by
-MoE_pipeline.py, loaded with load_global_moe() from MoE_inference.py.
+MoE_pipeline_Jetson.py, loaded with load_global_moe() from MoE_inference_Jetson.py.
 
-Profiles each checkpoint on the test loader MoE_inference.py pairs it with:
+Profiles each checkpoint on the test loader MoE_inference_Jetson.py pairs it with:
     experience_0     MoE_experience_0.pt       first_experience_test_loader
     experience_1     MoE_experience_1.pt       middle_experience_test_loader
     final_experience MoE_final_experience.pt   last_experience_test_loader
@@ -28,12 +28,13 @@ Per checkpoint it measures:
   * windows.csv: wall-clock start/end (Unix time and local time, ms) of every
               measured window, for lining up with a tegrastats log of your own
 
-Place next to MoE_inference.py (same folder as MoE_pipeline.py,
-ResNet20_DynamicModel.py and ./final_specialised_models/), then:
+Run from the repository root (the script imports MoE_inference_Jetson.py, which uses
+MoE_pipeline_Jetson.py and ResNet20_DynamicModel_Jetson.py, all at the root; the checkpoints
+are read from --model-dir, ./re-running_experiments_specialised_models/ by default), then:
 
-    python profile_moe_pipeline_inference.py
-    python profile_moe_pipeline_inference.py --runs final_experience
-    python profile_moe_pipeline_inference.py --batch-sizes 1 32 --iters 500
+    python profile_resource_consumption_scripts/PROFILE_MoE_pipeline_INFERENCE.py
+    python profile_resource_consumption_scripts/PROFILE_MoE_pipeline_INFERENCE.py --runs final_experience
+    python profile_resource_consumption_scripts/PROFILE_MoE_pipeline_INFERENCE.py --batch-sizes 1 32 --iters 500
 
 On a Jetson, fix the power mode first (sudo nvpmodel -m <mode>; optionally
 sudo jetson_clocks) and keep it the same for every run; the script records
@@ -43,6 +44,15 @@ Results: ./profiler_out_moe_pipeline_inference/
     summary.json, windows.csv, import_log.txt
     <run>/1_time_by_cuda.txt ... 7_test_pass_<loader>.txt, 4_inference_trace.json
 """
+
+import sys
+from pathlib import Path
+# Put the repository root on the import path so this script can import the modules at the root
+# (Config_Jetson, Load_cifar100_Jetson, ...) and the scripts in the other folders, wherever it is run from.
+REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 import argparse
 import contextlib
 import csv
@@ -549,7 +559,7 @@ def main():
 
     log = open(os.path.join(args.out, "import_log.txt"), "w", encoding="utf-8", errors="replace")
     with contextlib.redirect_stdout(log):
-        import MoE_inference as mi                       # builds the loaders via MoE_pipeline
+        import MoE_inference_Jetson as mi                # builds the loaders via MoE_pipeline
 
     windows = Windows(power)
     power.start()

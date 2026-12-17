@@ -1,6 +1,6 @@
 """
 Training resource consumption of the global LwF baseline
-(LwFBaseline in Global_model_LwF_BASELINE.py) on a discrete NVIDIA GPU or a Jetson.
+(LwFBaseline in baseline_training_scripts/Global_model_LwF_BASELINE.py) on a discrete NVIDIA GPU or a Jetson.
 
 One ResNet20 is trained on the union of the four specialists' data, class-
 incrementally: experiences 0 / 1 / 2 with 13 / 16 / 16 classes (classifier
@@ -37,14 +37,14 @@ Measured:
                     every experience and the whole run, to line up with your own
                     tegrastats log
 
-Place next to Global_model_LwF_BASELINE.py (same folder as Config.py,
-Load_cifar100.py, ResNet20_DynamicModel.py and the Train_ResNet20_*_LwF.py
-files it imports its data from), then:
+Run from the repository root (the script imports baseline_training_scripts/Global_model_LwF_BASELINE.py,
+which uses Config_Jetson.py and ResNet20_DynamicModel_Jetson.py at the root and the
+training_scripts/Train_ResNet20_*_LwF.py files it imports its data from), then:
 
     pip install psutil                       # + nvidia-ml-py on a discrete GPU
-    python PROFILE_GPU_global_lwf_baseline_training.py
-    python PROFILE_GPU_global_lwf_baseline_training.py --epochs 2       # quick check
-    python PROFILE_GPU_global_lwf_baseline_training.py --profile-exp 2  # profile exp 2
+    python profile_resource_consumption_scripts/PROFILE_GPU_global_lwf_baseline_training.py
+    python profile_resource_consumption_scripts/PROFILE_GPU_global_lwf_baseline_training.py --epochs 2       # quick check
+    python profile_resource_consumption_scripts/PROFILE_GPU_global_lwf_baseline_training.py --profile-exp 2  # profile exp 2
 
 On a Jetson, fix the power mode first (sudo nvpmodel -m <mode>; optionally
 sudo jetson_clocks) and keep it the same for every run; `nvpmodel -q` is
@@ -54,6 +54,15 @@ Results: ./profiler_out_global_lwf_baseline_training/
     summary.json, per_epoch.csv, windows.csv, prof_*.txt, prof_4_training_trace.json,
     training_log.txt (stdout of the training code)
 """
+
+import sys
+from pathlib import Path
+# Put the repository root on the import path so this script can import the modules at the root
+# (Config_Jetson, Load_cifar100_Jetson, ...) and the scripts in the other folders, wherever it is run from.
+REPO_ROOT = str(Path(__file__).resolve().parents[1])
+if REPO_ROOT not in sys.path:
+    sys.path.insert(0, REPO_ROOT)
+
 import argparse
 import contextlib
 import csv
@@ -543,7 +552,7 @@ def main():
 
     log = open(os.path.join(args.out, "training_log.txt"), "w", encoding="utf-8", errors="replace")
     with contextlib.redirect_stdout(log):
-        import Global_model_LwF_BASELINE as tr       # builds the combined datasets and streams
+        from baseline_training_scripts import Global_model_LwF_BASELINE as tr  # builds the combined datasets and streams
         from avalanche.training.plugins import SupervisedPlugin
         from avalanche.training.plugins.evaluation import EvaluationPlugin
         from avalanche.evaluation.metrics import loss_metrics
