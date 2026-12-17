@@ -83,8 +83,12 @@ DEBUG = False #TODO: Remember to change DEBUG to False if running experiments.
 import os
 print(os.getcwd())
 
-cifar100_train = torchvision.datasets.CIFAR100(root='./data', train=True, download=True)
-cifar100_test = torchvision.datasets.CIFAR100(root='./data', train=False, download=True)
+# CIFAR-100 always lives in the "data" folder at the repository root (next to this file),
+# whichever folder the running script is in or is started from.
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+
+cifar100_train = torchvision.datasets.CIFAR100(root=DATA_DIR, train=True, download=True)
+cifar100_test = torchvision.datasets.CIFAR100(root=DATA_DIR, train=False, download=True)
 
 print("Type cifar100_train")
 print(type(cifar100_train))
@@ -185,8 +189,8 @@ class Cifar100Coarse(Dataset):
 
 #TODO: Remember to change DEBUG to False if running experiments.
 if DEBUG:
-    train_dataset = Cifar100Coarse(root='./data', train=True, download=True)
-    test_dataset = Cifar100Coarse(root='./data', train=False, download=True)
+    train_dataset = Cifar100Coarse(root=DATA_DIR, train=True, download=True)
+    test_dataset = Cifar100Coarse(root=DATA_DIR, train=False, download=True)
     for i in range(len(train_dataset)):
         image, fine_label, coarse_label = train_dataset[i]
         print(#f"{image.shape}\n"
@@ -220,8 +224,8 @@ transform = transforms.Compose([
     transforms.Normalize(mean=[0.5071, 0.4865, 0.4409], std=[0.2673, 0.2564, 0.2762]),
 ])
 
-train_dataset = Cifar100Coarse(root='./data', train=True, download=True, transform=transform)
-test_dataset = Cifar100Coarse(root='./data', train=False, download=True, transform=transform)
+train_dataset = Cifar100Coarse(root=DATA_DIR, train=True, download=True, transform=transform)
+test_dataset = Cifar100Coarse(root=DATA_DIR, train=False, download=True, transform=transform)
 
 def split_by_coarse_label(dataset, coarse_label_name):
     indices = []

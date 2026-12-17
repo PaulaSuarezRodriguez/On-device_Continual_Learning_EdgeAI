@@ -762,19 +762,19 @@ def main(MODEL_DIR, DEVICE, model_names):
 
 if __name__ == '__main__':
 
-    MODEL_DIR_BASELINE = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_BASELINE = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_BASELINE = 'cuda:0'
     model_names_BASELINE = ['NAIVE_BASELINE_outdoors']
     baseline, class_to_idx_new_baseline = main(MODEL_DIR_BASELINE, DEVICE_BASELINE, model_names_BASELINE)
 
-    MODEL_DIR_batch_learning = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_batch_learning = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_batch_learning = 'cuda:0'
     model_names_batch_learning = ['batch_learning_baseline_outdoors']
     batch_learning, class_to_idx_new_batch_learning = main(
         MODEL_DIR_batch_learning, DEVICE_batch_learning,
         model_names_batch_learning)
 
-    MODEL_DIR_final_specialised = f"./re-running_experiments_specialised_models/" #f"./re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_final_specialised = f"./training_scripts/re-running_experiments_specialised_models/" #f"./training_scripts/re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_final_specialised = 'cuda:0'
     model_names_final_specialised = ['final_outdoors']
     final_specialised_model, class_to_idx_new_final_specialised = main(MODEL_DIR_final_specialised,
@@ -816,19 +816,19 @@ if __name__ == '__main__':
 
     ###########################################################################################################################################################################################################################################
 
-    MODEL_DIR_BASELINE = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_BASELINE = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_BASELINE = 'cuda:0'
     model_names_BASELINE = ['NAIVE_BASELINE_nature']
     baseline, class_to_idx_new_baseline = main(MODEL_DIR_BASELINE, DEVICE_BASELINE, model_names_BASELINE)
 
-    MODEL_DIR_batch_learning = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_batch_learning = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_batch_learning = 'cuda:0'
     model_names_batch_learning = ['batch_learning_baseline_nature']
     batch_learning, class_to_idx_new_batch_learning = main(
         MODEL_DIR_batch_learning, DEVICE_batch_learning,
         model_names_batch_learning)
 
-    MODEL_DIR_final_specialised = f"./re-running_experiments_specialised_models/" #f"./re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_final_specialised = f"./training_scripts/re-running_experiments_specialised_models/" #f"./training_scripts/re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_final_specialised = 'cuda:0'
     model_names_final_specialised = ['final_nature']
     final_specialised_model, class_to_idx_new_final_specialised = main(MODEL_DIR_final_specialised,
@@ -868,19 +868,19 @@ if __name__ == '__main__':
     print("\n")
     ###########################################################################################################################################################################################################################################
 
-    MODEL_DIR_BASELINE = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_BASELINE = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_BASELINE = 'cuda:0'
     model_names_BASELINE = ['NAIVE_BASELINE_people']
     baseline, class_to_idx_new_baseline = main(MODEL_DIR_BASELINE, DEVICE_BASELINE, model_names_BASELINE)
 
-    MODEL_DIR_batch_learning = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_batch_learning = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_batch_learning = 'cuda:0'
     model_names_batch_learning = ['batch_learning_baseline_people']
     batch_learning, class_to_idx_new_batch_learning = main(
         MODEL_DIR_batch_learning, DEVICE_batch_learning,
         model_names_batch_learning)
 
-    MODEL_DIR_final_specialised = f"./re-running_experiments_specialised_models/" #f"./re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_final_specialised = f"./training_scripts/re-running_experiments_specialised_models/" #f"./training_scripts/re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_final_specialised = 'cuda:0'
     model_names_final_specialised = ['final_people']
     final_specialised_model, class_to_idx_new_final_specialised = main(MODEL_DIR_final_specialised,
@@ -921,19 +921,19 @@ if __name__ == '__main__':
 
     ###########################################################################################################################################################################################################################################
 
-    MODEL_DIR_BASELINE = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_BASELINE = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_BASELINE = 'cuda:0'
     model_names_BASELINE = ['NAIVE_BASELINE_objects_and_vehicles']
     baseline, class_to_idx_new_baseline = main(MODEL_DIR_BASELINE, DEVICE_BASELINE, model_names_BASELINE)
 
-    MODEL_DIR_batch_learning = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_batch_learning = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_batch_learning = 'cuda:0'
     model_names_batch_learning = ['batch_learning_baseline_objects_and_vehicles']
     batch_learning, class_to_idx_new_batch_learning = main(
         MODEL_DIR_batch_learning, DEVICE_batch_learning,
         model_names_batch_learning)
 
-    MODEL_DIR_final_specialised = f"./re-running_experiments_specialised_models/" #f"./re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_final_specialised = f"./training_scripts/re-running_experiments_specialised_models/" #f"./training_scripts/re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_final_specialised = 'cuda:0'
     model_names_final_specialised = ['final_objects_and_vehicles']
     final_specialised_model, class_to_idx_new_final_specialised = main(MODEL_DIR_final_specialised,
@@ -975,23 +975,23 @@ if __name__ == '__main__':
     print("\n")
 
     ###########################################################################################################################################################################################################################################
-    MODEL_DIR_BASELINE = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_BASELINE = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_BASELINE = 'cuda:0'
     model_names_BASELINE = ['BASELINE_batch_learning_global']
     baseline, class_to_idx_new_baseline = main(MODEL_DIR_BASELINE, DEVICE_BASELINE, model_names_BASELINE)
 
-    MODEL_DIR_BASELINE_naive = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_BASELINE_naive = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_BASELINE_naive = 'cuda:0'
     model_names_BASELINE_naive = ['NAIVE_BASELINE_global']
     baseline_naive, class_to_idx_new_baseline_naive = main(MODEL_DIR_BASELINE_naive, DEVICE_BASELINE_naive, model_names_BASELINE_naive)
 
-    MODEL_DIR_BASELINE_naive_2 = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_BASELINE_naive_2 = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_BASELINE_naive_2 = 'cuda:0'
     model_names_BASELINE_naive_2 = ['NAIVE_BASELINE_global']
     baseline_naive_2, class_to_idx_new_baseline_naive_2 = main(MODEL_DIR_BASELINE_naive_2, DEVICE_BASELINE_naive_2,
                                                                model_names_BASELINE_naive_2)
 
-    MODEL_DIR_BASELINE_lwf_CORRECTED_2 = f"./re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_BASELINE_lwf_CORRECTED_2 = f"./baseline_training_scripts/re-running_experiments_specialised_models_BASELINE/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_BASELINE_lwf_CORRECTED_2 = 'cuda:0'
     model_names_BASELINE_lwf_CORRECTED_2 = ['lwf_BASELINE_global']
     baseline_lwf_CORRECTED_2, class_to_idx_new_baseline_lwf_CORRECTED_2 = main(MODEL_DIR_BASELINE_lwf_CORRECTED_2,
@@ -1131,7 +1131,7 @@ if __name__ == '__main__':
                                     class_to_idx_new_baseline_lwf_CORRECTED_2,
                                     "Evaluating lwf_baseline_global_CORRECTED_2 on first_experience (global_model_lwf_baseline_test_stream_class_il[0])")
 
-    MODEL_DIR_final_specialised = f"./re-running_experiments_specialised_models/" #f"./re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_final_specialised = f"./training_scripts/re-running_experiments_specialised_models/" #f"./training_scripts/re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_final_specialised = 'cuda:0'
     model_names_final_outdoors = ['final_outdoors']
     final_outdoors_model, class_to_idx_new_final_outdoors = main(MODEL_DIR_final_specialised,
@@ -1183,7 +1183,7 @@ if __name__ == '__main__':
                                     "Evaluating final_specialised_objects_and_vehicles_model on objects_and_vehicles_val_loader")
 
     ##############################################################################################################################################################################################################################
-    MODEL_DIR_final_specialised = f"./re-running_experiments_specialised_models/" #f"./re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
+    MODEL_DIR_final_specialised = f"./training_scripts/re-running_experiments_specialised_models/" #f"./training_scripts/re-running_experiments_specialised_models/"  # MODEL_DIR = Path(f"./final_specialised_models") #MODEL_DIR = Path('./final_specialised_models')
     DEVICE_final_specialised = 'cuda:0'
     model_names_final_outdoors = ['final_outdoors']
     final_outdoors_model, class_to_idx_new_final_outdoors = main(MODEL_DIR_final_specialised,

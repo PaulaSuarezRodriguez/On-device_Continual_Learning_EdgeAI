@@ -1884,14 +1884,14 @@ if __name__ == "__main__":
         # GATE: save the gate trained on the previous experience (new file names, so the gates saved by Train_Gate.py
         # -- gate_experience_0.pt, gate_experience_1.pt, gate_final_experience.pt -- are not overwritten)
         if i == 1:
-            torch.save(lwf_gate.model.state_dict(), MODEL_DIR / "gate_lwf_experience_0_FLAWED.pt")
-            print(f"✓ Saved gate to {MODEL_DIR / 'gate_lwf_experience_0_FLAWED.pt'}")
+            torch.save(lwf_gate.model.state_dict(), MODEL_DIR / "gate_lwf_experience_0.pt")
+            print(f"✓ Saved gate to {MODEL_DIR / 'gate_lwf_experience_0.pt'}")
         if i == 2:
-            torch.save(lwf_gate.model.state_dict(), MODEL_DIR / "gate_lwf_experience_1_FLAWED.pt")
-            print(f"✓ Saved gate to {MODEL_DIR / 'gate_lwf_experience_1_FLAWED.pt'}")
+            torch.save(lwf_gate.model.state_dict(), MODEL_DIR / "gate_lwf_experience_1.pt")
+            print(f"✓ Saved gate to {MODEL_DIR / 'gate_lwf_experience_1.pt'}")
         if i == 3:
-            torch.save(lwf_gate.model.state_dict(), MODEL_DIR / "gate_lwf_final_experience_FLAWED.pt")
-            print(f"✓ Saved gate to {MODEL_DIR / 'gate_lwf_final_experience_FLAWED.pt'}")
+            torch.save(lwf_gate.model.state_dict(), MODEL_DIR / "gate_lwf_final_experience.pt")
+            print(f"✓ Saved gate to {MODEL_DIR / 'gate_lwf_final_experience.pt'}")
             print(
                 f"Final value of seen_experiences_sizes = {seen_experiences_sizes}. This is the total number of samples in the training set for this model (that is, across all experiences).")
             break

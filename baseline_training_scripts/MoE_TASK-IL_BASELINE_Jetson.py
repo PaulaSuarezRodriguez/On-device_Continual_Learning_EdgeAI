@@ -950,7 +950,7 @@ def FORMERLY_aggregate_models_all_layers_with_feature_averaging(
     print("COMPLETE MODEL AGGREGATION - ALL LAYERS WITH FEATURE AVERAGING")
     print("=" * 80 + "\n")
 
-    model_dir = f"./re-running_experiments_specialised_models/"#model_dir = f"./re-running_experiments_specialised_models/"
+    model_dir = f"../training_scripts/re-running_experiments_specialised_models/"#model_dir = f"../training_scripts/re-running_experiments_specialised_models/"
     models = {}
     mappings = {}
     num_subset_classes = {}

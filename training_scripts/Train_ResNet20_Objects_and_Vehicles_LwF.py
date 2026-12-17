@@ -1299,7 +1299,7 @@ if __name__ == "__main__":
         i = experience.current_experience  # to be used in .exps_iter[i] for the validation stream to iterate through the DataExperiences. Equivalent of objects_and_vehicles_specialised_models_val_stream_class_il.exps_iter[experience] if it were possible to iterate using the DataExperience object as an index to itself
         if i == 1:
             torch.save(lwf_trainer.model.state_dict(),
-                       f"./final_specialised_models/Experience_0_objects_and_vehicles_model.pt")
+                       f"./re-running_experiments_specialised_models/Experience_0_objects_and_vehicles_model.pt")
             new_to_original = new_to_original_creation()
             class_to_idx_new = class_to_idx_new
             # Save the mappings used in training
@@ -1310,14 +1310,14 @@ if __name__ == "__main__":
                 'feature_dim': lwf_trainer.model.linear.weight.shape[1],
                 'subset_name': 'objects_and_vehicles_specialised_models_train_subset'
             }
-            with open('./final_specialised_models/Experience_0_objects_and_vehicles_metadata.pkl', 'wb') as f:
+            with open('./re-running_experiments_specialised_models/Experience_0_objects_and_vehicles_metadata.pkl', 'wb') as f:
                 pickle.dump(metadata, f)
             print("✓ Saved metadata for aggregation")
             lwf_trainer.lr=0.009054459912458193 #0.01
             lwf_trainer.alpha= 0.9194492952742909 # before, there was no change to alpha in experience 1
         if i == 2:
             torch.save(lwf_trainer.model.state_dict(),
-                       f"./final_specialised_models/Experience_1_objects_and_vehicles_model.pt")
+                       f"./re-running_experiments_specialised_models/Experience_1_objects_and_vehicles_model.pt")
             new_to_original = new_to_original_creation()
             class_to_idx_new = class_to_idx_new
             # Save the mappings used in training
@@ -1328,7 +1328,7 @@ if __name__ == "__main__":
                 'feature_dim': lwf_trainer.model.linear.weight.shape[1],
                 'subset_name': 'objects_and_vehicles_specialised_models_train_subset'
             }
-            with open('./final_specialised_models/Experience_1_objects_and_vehicles_metadata.pkl', 'wb') as f:
+            with open('./re-running_experiments_specialised_models/Experience_1_objects_and_vehicles_metadata.pkl', 'wb') as f:
                 pickle.dump(metadata, f)
             print("✓ Saved metadata for aggregation")
             lwf_trainer.alpha=1.4314889698052111 #0.7
@@ -1336,7 +1336,7 @@ if __name__ == "__main__":
         if i == 3:
             VERBOSE = False
             torch.save(lwf_trainer.model.state_dict(),
-                       f"./final_specialised_models/final_objects_and_vehicles_model.pt")
+                       f"./re-running_experiments_specialised_models/final_objects_and_vehicles_model.pt")
             new_to_original = new_to_original_creation()
             class_to_idx_new = class_to_idx_new
             # Save the mappings used in training
@@ -1347,7 +1347,7 @@ if __name__ == "__main__":
                 'feature_dim': lwf_trainer.model.linear.weight.shape[1],
                 'subset_name': 'objects_and_vehicles_specialised_models_train_subset'
             }
-            with open('./final_specialised_models/final_objects_and_vehicles_metadata.pkl', 'wb') as f:
+            with open('./re-running_experiments_specialised_models/final_objects_and_vehicles_metadata.pkl', 'wb') as f:
                 pickle.dump(metadata, f)
             print("✓ Saved metadata for aggregation")
             print(

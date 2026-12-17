@@ -1267,7 +1267,7 @@ if __name__ == "__main__":
         i = experience.current_experience  # to be used in .exps_iter[i] for the validation stream to iterate through the DataExperiences. Equivalent of nature_specialised_models_val_stream_class_il.exps_iter[experience] if it were possible to iterate using the DataExperience object as an index to itself
         if i == 1:
             torch.save(lwf_trainer.model.state_dict(),
-                       f"final_specialised_models/Experience_0_nature_model.pt")
+                       f"re-running_experiments_specialised_models/Experience_0_nature_model.pt")
             new_to_original = new_to_original_creation()
             class_to_idx_new = class_to_idx_new
             # Save the mappings used in training
@@ -1278,12 +1278,12 @@ if __name__ == "__main__":
                 'feature_dim': lwf_trainer.model.linear.weight.shape[1],
                 'subset_name': 'nature_specialised_models_train_subset'
             }
-            with open('final_specialised_models/Experience_0_nature_metadata.pkl', 'wb') as f:
+            with open('re-running_experiments_specialised_models/Experience_0_nature_metadata.pkl', 'wb') as f:
                 pickle.dump(metadata, f)
             print("✓ Saved metadata for aggregation")
         if i == 2:
             torch.save(lwf_trainer.model.state_dict(),
-                       f"final_specialised_models/Experience_1_nature_model.pt")
+                       f"re-running_experiments_specialised_models/Experience_1_nature_model.pt")
             new_to_original = new_to_original_creation()
             class_to_idx_new = class_to_idx_new
             # Save the mappings used in training
@@ -1294,12 +1294,12 @@ if __name__ == "__main__":
                 'feature_dim': lwf_trainer.model.linear.weight.shape[1],
                 'subset_name': 'nature_specialised_models_train_subset'
             }
-            with open('final_specialised_models/Experience_1_nature_metadata.pkl', 'wb') as f:
+            with open('re-running_experiments_specialised_models/Experience_1_nature_metadata.pkl', 'wb') as f:
                 pickle.dump(metadata, f)
             print("✓ Saved metadata for aggregation")
         if i == 3:
             torch.save(lwf_trainer.model.state_dict(),
-                       f"final_specialised_models/final_nature_model.pt")
+                       f"re-running_experiments_specialised_models/final_nature_model.pt")
             new_to_original = new_to_original_creation()
             class_to_idx_new = class_to_idx_new
             # Save the mappings used in training
@@ -1310,7 +1310,7 @@ if __name__ == "__main__":
                 'feature_dim': lwf_trainer.model.linear.weight.shape[1],
                 'subset_name': 'nature_specialised_models_train_subset'
             }
-            with open('final_specialised_models/final_nature_metadata.pkl', 'wb') as f:
+            with open('re-running_experiments_specialised_models/final_nature_metadata.pkl', 'wb') as f:
                 pickle.dump(metadata, f)
             print("✓ Saved metadata for aggregation")
             print(f"Final value of seen_experiences_sizes = {seen_experiences_sizes}. This is the total number of samples in the training set for this model (that is, across all experiences).")
